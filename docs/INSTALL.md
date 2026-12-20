@@ -103,8 +103,10 @@ Runs the UI directly with Node.js as a system service that starts at boot.
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
 sudo apt-get install -y nodejs git
-node -v     # must be v22.13 or newer
+node -v     # must be v22.13 or newer (on Node 26: v26.15.1 or newer)
 ```
+
+> **Node 26:** use at least **26.15.1**. Older 26.x releases have a critical bug in `JSON.parse()` (CVE-2026-143945) that the UI's request handling is exposed to. The LTS lines (22, 24) are not affected. Docker and the Home Assistant add-on bring their own Node — nothing to do there.
 
 **2. Download the UI**
 ```bash
@@ -176,6 +178,7 @@ winget install OpenJS.NodeJS.LTS
 winget install Git.Git
 ```
 Close and reopen PowerShell afterwards so both are on the `PATH`.
+Check with `node -v`: v22.13 or newer; on Node 26 at least v26.15.1 (see the note above).
 
 **2. Download the UI**
 ```powershell

@@ -190,6 +190,7 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 825 -keyout certs/ui-key.pem -ou
 | Forgot the admin password | `npm run setup:auth` (Linux service: see [INSTALL.md](docs/INSTALL.md#nodejs-on-linux-raspberry-pi-debian-ubuntu)) — keeps other users and the pairing |
 | `503` from the SHC when switching | Usually an unsupported value — open the device's info (ⓘ) under *Admin* to see its actual state |
 | Charts missing on a Node install | Node.js older than 22.13 — update Node |
+| Running on Node 26 | Use Node 26.15.1 or newer — older 26.x releases are affected by CVE-2026-143945 (critical, `JSON.parse()`). Node 22/24 LTS are fine. |
 
 ## For developers
 

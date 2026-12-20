@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (2026-12-20)
+
+- (Security) The Docker image and the Home Assistant add-on now run Node.js 26.15.1 or newer, which fixes CVE-2026-143945 (critical, CVSS 9.8: use-after-free in V8's `JSON.parse()`). Every request body to the UI goes through `JSON.parse()` — also before login — so 0.2.1 and older images are exposed. **Update the add-on / pull the new image.** The image build now fails if the Node base image is older than 26.15.1.
+- (Docs) Node.js installs: on Node 26 use at least 26.15.1 (Node 22 and 24 LTS are not affected).
+
 ## 0.2.1 (2026-10-28)
 
 - (HA) switch from admin panel, to normal dashboard
